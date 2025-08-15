@@ -1,0 +1,5 @@
+filter(printall, Pmin=? [ F "target" ], "init")
+
+filter(printall, Pmax=? [ F "target" ], "init")
+
+filter(printall, R{"step_cost"}min=? [ F "target"], "init")

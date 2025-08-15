@@ -1,0 +1,28 @@
+root feature
+  modules maze;
+  rewards "step_cost"
+    [go_right] true : 1;
+    [go_left] true : 1;
+    [go_up] true : 1;
+    [go_down] true : 1;
+  endrewards
+endfeature
+const int N=6;
+const int M=6;
+const int start_x=0;
+const int start_y=0;
+const int target_x=5;
+const int target_y=5;
+formula wall2r = (x+1=1 & y=1) | (x+1=2 & y=0) | (x+1=2 & y=4) | (x+1=2 & y=5) | (x+1=3 & y=0) | (x+1=4 & y=2) | (x+1=5 & y=3);
+formula wall2l = (x-1=1 & y=1) | (x-1=2 & y=0) | (x-1=2 & y=4) | (x-1=2 & y=5) | (x-1=3 & y=0) | (x-1=4 & y=2);
+formula wall2u = (x=1 & y+1=1) | (x=2 & y+1=4) | (x=2 & y+1=5) | (x=4 & y+1=2) | (x=5 & y+1=3);
+formula wall2d = (x=1 & y-1=1) | (x=2 & y-1=0) | (x=2 & y-1=4) | (x=3 & y-1=0) | (x=4 & y-1=2) | (x=5 & y-1=3);
+module maze
+  x : [0..N-1] init start_x;
+  y : [0..M-1] init start_y;
+  [go_right] x < N-1 & !wall2r -> 0.8:(x'=x+1) + 0.2:(x'=x);
+  [go_left]  x > 0   & !wall2l -> 0.8:(x'=x-1) + 0.2:(x'=x);
+  [go_up]    y < M-1 & !wall2u -> 0.8:(y'=y+1) + 0.2:(y'=y);
+  [go_down]  y > 0   & !wall2d -> 0.8:(y'=y-1) + 0.2:(y'=y);
+endmodule
+label "target" = (x=target_x & y=target_y);

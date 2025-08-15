@@ -1,0 +1,3 @@
+Pmin=? [ F "target" ]
+Pmax=? [ F "target" ]
+R{"step_cost"}min=? [ F "target"]

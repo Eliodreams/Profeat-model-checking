@@ -1,0 +1,116 @@
+PRISM
+=====
+
+Version: 4.8.1
+Date: Sun Jul 27 22:18:12 CEST 2025
+Hostname: elio
+Memory limits: cudd=1g, java(heap)=1g
+Command line: prism out.prism out.props
+
+Parsing model file "out.prism"...
+
+Type:        MDP
+Modules:     _maze
+Variables:   _x _y
+
+Parsing properties file "out.props"...
+
+3 properties:
+(1) filter(printall, Pmin=? [ F "target" ], "init")
+(2) filter(printall, Pmax=? [ F "target" ], "init")
+(3) filter(printall, R{"step_cost"}min=? [ F "target" ], "init")
+
+---------------------------------------------------------------------
+
+Model checking: filter(printall, Pmin=? [ F "target" ], "init")
+
+Building model...
+
+Computing reachable states...
+
+Reachability (BFS): 99 iterations in 0.03 seconds (average 0.000303, setup 0.00)
+
+Time for model construction: 0.129 seconds.
+
+Type:        MDP
+States:      1883 (1 initial)
+Transitions: 11348
+Choices:     5674
+
+Transition matrix: 4386 nodes (3 terminal), 11348 minterms, vars: 12r/12c/4nd
+
+Prob0E: 1 iterations in 0.00 seconds (average 0.000000, setup 0.00)
+
+Prob1A: 1 iterations in 0.01 seconds (average 0.010000, setup 0.00)
+
+yes = 1, no = 1882, maybe = 0
+
+Results (including zeros) for filter "init":
+0:(0,0)=0.0
+
+Value in the initial state: 0.0
+
+Time for model checking: 0.005 seconds.
+
+Result: 0.0 (exact floating point)
+
+---------------------------------------------------------------------
+
+Model checking: filter(printall, Pmax=? [ F "target" ], "init")
+
+Prob0A: 99 iterations in 0.04 seconds (average 0.000404, setup 0.00)
+
+Prob1E: 100 iterations in 0.04 seconds (average 0.000400, setup 0.00)
+
+yes = 1883, no = 0, maybe = 0
+
+Results (including zeros) for filter "init":
+0:(0,0)=1.0
+
+Value in the initial state: 1.0
+
+Time for model checking: 0.089 seconds.
+
+Result: 1.0 (exact floating point)
+
+---------------------------------------------------------------------
+
+Model checking: filter(printall, R{"step_cost"}min=? [ F "target" ], "init")
+
+Prob0A: 99 iterations in 0.03 seconds (average 0.000303, setup 0.00)
+
+Prob1E: 100 iterations in 0.02 seconds (average 0.000200, setup 0.00)
+
+Warning: PRISM hasn't checked for zero-reward loops.
+Your minimum rewards may be too low...
+
+goal = 1, inf = 0, maybe = 1882
+
+Computing remaining rewards...
+Switching engine since hybrid engine does yet support this computation...
+Engine: Sparse
+
+Building sparse matrix (transitions)... [n=1883, nc=5673, nnz=11346, k=4] [162.5 KB]
+Building sparse matrix (transition rewards)... [n=1883, nc=5673, nnz=11346, k=4] [162.5 KB]
+Creating vector for state rewards... [14.7 KB]
+Creating vector for inf... [14.7 KB]
+Allocating iteration vectors... [2 x 14.7 KB]
+TOTAL: [383.8 KB]
+
+Starting iterations...
+
+Iterative method: 147 iterations in 0.01 seconds (average 0.000000, setup 0.01)
+
+Results (including zeros) for filter "init":
+0:(0,0)=122.49988699122716
+
+Value in the initial state: 122.49988699122716
+
+Time for model checking: 0.06 seconds.
+
+Result: 122.49988699122716 (+/- 8.534096395868901E-4 estimated; rel err 6.966615729596609E-6)
+
+---------------------------------------------------------------------
+
+Note: There was 1 warning during computation.
+
